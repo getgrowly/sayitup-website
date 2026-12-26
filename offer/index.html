@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your SayItUp offer</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8F9F5">
+<link rel="icon" type="image/png" sizes="32x32" href="../sayitup-logo-32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:32px 20px;background:#F8F9F5;color:#181811;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{width:100%;max-width:420px;text-align:center}
+img{width:120px;height:120px}
+h1{font-size:30px;line-height:1.2;margin:20px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 24px;color:#55564A;text-wrap:pretty}
+a{color:#181811}
+.go{display:block;background:#F9F506;border-radius:16px;padding:17px 20px;font-weight:700;text-decoration:none}
+.go:hover{background:#EDE900}
+a:focus-visible{outline:3px solid #3B82F6;outline-offset:3px}
+.get{margin:28px 0 0;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="pip.png" alt="" width="120" height="120">
+<h1 data-t="title">Your offer is in the app</h1>
+<p id="phone" data-t="body">Open SayItUp to see the offer and its price. You decide there.</p>
+<a id="go" class="go" href="sayitup://paywall?offering=winback_promo" data-t="open">Open my offer</a>
+<p id="desk" data-t="desk" hidden>Open this page on the phone that has SayItUp.</p>
+<p class="get"><span data-t="none">Don't have the app?</span><br>
+<a href="https://apps.apple.com/app/id6757407594" data-store="ios">App Store</a><span id="sep"> · </span><a href="https://play.google.com/store/apps/details?id=co.getgrowly.sayitup" data-store="android">Google Play</a></p>
+</main>
+<script>
+(function () {
+  var tr = {
+    title: "Teklifin uygulamada seni bekliyor",
+    body: "Teklifi ve fiyatını görmek için SayItUp'ı aç. Kararı orada verirsin.",
+    open: "Teklifimi aç",
+    desk: "Bu sayfayı SayItUp yüklü telefonunda aç.",
+    none: "Uygulama yüklü değil mi?"
+  };
+  var lang = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+  if (/^tr/i.test(lang)) {
+    document.documentElement.lang = "tr";
+    document.title = "SayItUp teklifin";
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = tr[el.dataset.t]; });
+  }
+  var ua = navigator.userAgent;
+  var os = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) ? "ios" : "";
+  if (os) {
+    document.querySelectorAll("[data-store]").forEach(function (el) { el.hidden = el.dataset.store !== os; });
+    document.getElementById("sep").hidden = true;
+  } else {
+    document.getElementById("go").hidden = true;
+    document.getElementById("phone").hidden = true;
+    document.getElementById("desk").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
